@@ -8,6 +8,20 @@ const MAILS=[['Flipkart Sale','Big Billion deals inside 🔥',0],['LinkedIn','Yo
 function inbox(u,a,n,hlOn){return MAILS.slice(0,n).map((m,i)=>`<div style="display:flex;gap:16px;align-items:center;padding:14px 6px;border-bottom:2px solid #dfe9e2;opacity:${P(u,a+i*.12,.2)};${m[2]&&hlOn?'background:#f3d7cc;':''}"><span style="width:16px;height:16px;border-radius:50%;background:${m[2]&&hlOn?'#a8452a':'#9fbfab'};flex:none"></span><b style="font-family:MS,MSX;width:230px;flex:none;font-size:28px">${m[0]}</b><span style="font-size:28px;color:#3f5e4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m[1]}</span></div>`).join('')}
 const BUCK=[['🔴','URGENT','money, deadlines, notices',3,'#a8452a'],['🟡','REPLY TODAY','clients, vendors',9,'#e2b04a'],['🔵','FYI','updates, receipts',26,'#2d7049'],['⚪','IGNORE','promos, newsletters',112,'#9fbfab']];
 
+
+// illustrated Claude-style app window (not a real screenshot)
+function cWin(y,h,side,main,u,a){const p=P(u,a,.4);
+ return `<div class="ab" style="left:40px;top:${y}px;width:1000px;height:${h}px;opacity:${p};transform:translateY(${(1-p)*20}px);background:#fbfaf6;border:4px solid #034620;border-radius:22px;overflow:hidden;box-shadow:0 10px 0 rgba(3,70,32,.12);display:flex">
+  <div style="width:230px;background:#efece3;border-right:3px solid #dcd6c6;padding:26px 18px;box-sizing:border-box;font-family:MS,MSX;font-weight:700;font-size:25px;color:#3f5e4b">
+   <div style="font-size:30px;color:#034620;margin-bottom:26px">✳ Claude</div>${side}</div>
+  <div style="flex:1;position:relative;padding:30px 34px;box-sizing:border-box">${main}</div></div>`}
+const sItem=(t,on)=>`<div style="padding:12px 14px;border-radius:12px;margin-bottom:8px;${on?'background:#034620;color:#f7f5ef;':''}">${t}</div>`;
+const SIDE=on=>sItem('＋ New chat',on==='new')+sItem('💬 Chats')+sItem('🗂 Projects')+sItem('⏰ Scheduled',on==='sch');
+const ILL=(y)=>T(60,y,`<span class="lab" style="font-size:20px;color:#3f5e4b">ILLUSTRATIVE SCREEN · MENUS MAY VARY BY PLAN</span>`);
+function cur(x,y,click,u){const q=click==null?-1:(u-click)/.5;
+ return `<svg class="ab" style="left:0;top:0;z-index:4" width="1080" height="1920">${q>0&&q<1?`<circle cx="${x}" cy="${y}" r="${18+q*50}" fill="none" stroke="#e2b04a" stroke-width="${8*(1-q)}"/>`:''}<path transform="translate(${x},${y})" d="M0,0 L0,58 L15,45 L26,70 L38,65 L27,40 L46,40 Z" fill="#fff" stroke="#034620" stroke-width="5" stroke-linejoin="round"/></svg>`}
+const lerp2=(a,b,t)=>[a[0]+(b[0]-a[0])*ease(t),a[1]+(b[1]-a[1])*ease(t)];
+
 // 1 negative hook
 SC.push({kick:'ACCREVISE EXPLAINS',ring:[520,700,1100],d:5,f:u=>
   `<div class="hl" style="${ap(u,.2)}">The one email that matters</div>`+
@@ -30,12 +44,18 @@ SC.push({kick:'STEP 1 · CONNECT GMAIL',ring:[600,1250,900],d:5,f:u=>
   T(80,1060,`<div class="foot" style="font-size:28px;width:920px">Use either one. Menu names can change a little, and some features need a paid plan.</div>`,ap(u,2.6))+
   `<div style="opacity:${P(u,2.8,.5)}">`+sv(rohan(330,1200,.8,{prop:'laptop',mood:'neutral'}),0,0)+`</div>`
 });
-// 4 step 2 the prompt
-SC.push({kick:'STEP 2 · THE TRIAGE PROMPT',ring:[-400,1300,900],d:6.4,f:u=>
-  hl(u,'Tell it ','how to sort')+
-  frame(80,440,920,'YOU TYPE',`<div style="font-family:${MONO};font-size:31px;line-height:1.5;color:#f7f5ef;white-space:pre-wrap">${typ('Check my unread emails from the last 24 hours.\nSort them into:\n🔴 Urgent: money, deadlines, notices\n🟡 Reply today\n🔵 FYI\n⚪ Ignore\nDraft short replies for the urgent ones.\nDon’t send anything.',u,.6,70)}</div>`,u,.3,true)+
-  CAP(960,`Your rules. <span class="mark">Your buckets.</span>`,u,4.6,54)+`<div style="opacity:${P(u,.8,.5)}">`+sv(rohan(320,1110,.9,{prop:'laptop',mood:u>4.6?'happy':'neutral'}),0,0)+`</div>`
-});
+// 4 step 2 the prompt, in Claude
+SC.push({kick:'STEP 2 · THE TRIAGE PROMPT',ring:[-400,1300,900],d:8,f:u=>{
+  const PR='Check my unread emails from the last 24 hours. Sort them into:\n🔴 Urgent: money, deadlines, notices\n🟡 Reply today\n🔵 FYI\n⚪ Ignore\nDraft short replies for the urgent ones. Don’t send anything.';
+  const sent=u>4.6, rep=P(u,5.2,.4);
+  const box=`<div style="position:absolute;left:34px;right:34px;${sent?'top:150px':'top:250px'};background:#fff;border:3px solid ${sent?'#dcd6c6':'#034620'};border-radius:20px;padding:20px 22px;font-size:27px;line-height:1.42;color:#034620;white-space:pre-wrap;${sent?'background:#efece3;margin-left:90px;':''}">${typ(PR,u,.8,60)}</div>`;
+  const chips=sent?'':`<div style="position:absolute;left:34px;right:34px;top:${250+430}px;display:flex;gap:12px;align-items:center"><span style="border:3px solid #034620;border-radius:12px;padding:6px 14px;font-family:MS,MSX;font-weight:700;font-size:24px">＋</span><span style="background:#dfe9e2;border:3px solid #2d7049;border-radius:12px;padding:6px 14px;font-family:MS,MSX;font-weight:700;font-size:24px;color:#2d7049">✉ Gmail ✓</span><span style="margin-left:auto;width:58px;height:58px;border-radius:14px;background:${u>4.3?'#e2b04a':'#034620'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px">↑</span></div>`;
+  const greet=sent?'':`<div style="font-family:MS,MSX;font-weight:800;font-size:44px;color:#034620;margin-top:70px">☀ Good morning, Aryan</div>`;
+  const reply=sent?`<div style="position:absolute;left:34px;right:34px;top:520px;opacity:${rep};font-size:28px;line-height:1.5;color:#034620"><b style="font-family:MS,MSX">✳ Done. 150 unread, sorted:</b><br>🔴 Urgent · 3 (replies drafted)<br>🟡 Reply today · 9<br>🔵 FYI · 26 &nbsp; ⚪ Ignore · 112</div>`:'';
+  const c=u<3.6?[780,1500]:lerp2([780,1500],[975,1150],(u-3.6)/.6);
+  return hl(u,'Ask ','Claude')+cWin(440,980,SIDE('new'),greet+box+chips+reply,u,.2)+ILL(1440)+(sent&&u>5?'':cur(c[0],c[1],4.3,u))+
+   CAP(1520,`Same prompt works in <span class="mark">ChatGPT</span> too.`,u,6,48);
+}});
 // 5 the result
 SC.push({kick:'2 MINUTES LATER',ring:[600,1300,1000],d:5,f:u=>
   hl(u,'150 emails, ','4 piles')+
@@ -49,13 +69,24 @@ SC.push({kick:'🔴 URGENT · WITH DRAFTS',ring:[-450,-300,900],d:5.6,f:u=>
   CAP(1000,`You read. You edit. <span class="mark">You hit send.</span>`,u,3,52)+
   `<div style="opacity:${P(u,3.4,.5)}">`+sv(rohan(320,1120,.9,{mood:'happy',prop:'phone'}),0,0)+`</div>`
 });
-// 7 step 3 schedule
-SC.push({kick:'STEP 3 · MAKE IT DAILY',ring:[560,1250,1000],d:5.4,f:u=>
-  hl(u,'Every weekday, ','9 AM')+
-  frame(80,440,920,'SCHEDULED TASK',`<div style="font-size:34px;line-height:1.6"><div style="opacity:${P(u,.6,.3)}">📅 <b style="font-family:MS,MSX">Repeat:</b> Mon–Fri, 9:00 AM</div><div style="opacity:${P(u,1.1,.3)}">📝 <b style="font-family:MS,MSX">Task:</b> triage my inbox, draft urgent replies</div><div style="opacity:${P(u,1.6,.3)}">🔔 <b style="font-family:MS,MSX">Result:</b> a summary waiting for you</div></div>`,u,.3)+
-  T(80,900,`<div class="foot" style="font-size:28px;width:920px">Claude: scheduled tasks in Cowork. ChatGPT: Scheduled tasks. Availability depends on your plan.</div>`,ap(u,2.2))+
-  `<div style="opacity:${P(u,2.6,.5)}">`+sv(rohan(330,1080,.85,{prop:'calendar',mood:'happy'}),0,0)+`</div>`
-});
+// 7 step 3 schedule, in Claude
+SC.push({kick:'STEP 3 · MAKE IT DAILY',ring:[560,1250,1000],d:8,f:u=>{
+  const form=u>2;
+  const list=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:MS,MSX;font-weight:800;font-size:40px;color:#034620">Scheduled tasks</span><span style="font-family:MS,MSX;font-weight:800;font-size:26px;background:${u>1.6?'#e2b04a':'#034620'};color:${u>1.6?'#034620':'#fff'};padding:12px 18px;border-radius:12px">＋ New task</span></div><div style="margin-top:40px;font-size:28px;color:#3f5e4b">No tasks yet.</div>`;
+  const fld=(l,v,a)=>`<div style="margin-top:18px;opacity:${P(u,a,.3)}"><div class="lab" style="font-size:20px;color:#3f5e4b">${l}</div><div style="margin-top:6px;border:3px solid #9fbfab;border-radius:14px;padding:12px 16px;font-size:27px;line-height:1.35;color:#034620;background:#fff">${v}</div></div>`;
+  const f=`<div style="font-family:MS,MSX;font-weight:800;font-size:38px;color:#034620">New scheduled task</div>`+
+   fld('NAME','Morning inbox triage',2.3)+fld('INSTRUCTIONS','Check my unread emails from the last 24 hours. Sort them into Urgent, Reply today, FYI, Ignore. Draft replies for urgent ones. Don’t send anything.',2.6)+
+   `<div style="display:flex;gap:16px">${fld('REPEAT',`<b>${u>3.9?'Weekdays':'Daily'}</b> ▾`,2.9).replace('margin-top:18px','margin-top:18px;flex:1')}${fld('TIME',`<b>${u>4.6?'9:00 AM':'8:00 AM'}</b> ▾`,3.1).replace('margin-top:18px','margin-top:18px;flex:1')}</div>`+
+   `<div style="margin-top:26px;text-align:right;opacity:${P(u,3.3,.3)}"><span style="font-family:MS,MSX;font-weight:800;font-size:28px;background:${u>5.4?'#2d7049':'#034620'};color:#fff;padding:14px 26px;border-radius:12px">${u>5.4?'✓ Created':'Create task'}</span></div>`;
+  let c=[700,1500],cl=null;
+  if(u<1.6){c=lerp2([700,1500],[905,522],(u-.6)/.9);cl=1.5}
+  else if(u<3.6){c=[905,522];cl=1.5}
+  else if(u<4.2){c=lerp2([905,522],[540,905],(u-3.6)/.4);cl=3.9}
+  else if(u<4.9){c=lerp2([540,905],[850,905],(u-4.2)/.3);cl=4.6}
+  else {c=lerp2([850,905],[930,975],(u-4.9)/.4);cl=5.4}
+  return hl(u,'Every weekday, ','9 AM')+cWin(440,860,SIDE('sch'),form?f:list,u,.2)+ILL(1320)+cur(c[0],c[1],cl,u)+
+   T(80,1380,`<div class="foot" style="font-size:28px;width:920px">Claude: Scheduled → New task (Cowork, desktop app). ChatGPT has scheduled tasks too. Depends on your plan.</div>`,ap(u,5.8))+`<div style="opacity:${P(u,6,.5)}">`+sv(rohan(380,1490,.62,{prop:'calendar',mood:'happy'}),0,0)+`</div>`;
+}});
 // 8 bonus labels
 SC.push({kick:'BONUS',ring:[-500,1350,900],d:4.2,f:u=>
   hl(u,'Let it ','label too')+
