@@ -5,12 +5,13 @@ const card=(x,y,w,h,bg,inner,u,a)=>T(x,y,`<div style="width:${w}px;height:${h}px
 const coin=(x,y,s,u,a)=>{const p=P(u,a,.3),fy=y-((GT*120+x)%260)*0;return T(x,y,`<div style="width:${s}px;height:${s}px;border-radius:50%;background:#e2b04a;border:4px solid #034620;display:flex;align-items:center;justify-content:center;font-family:MS,MSX;font-weight:800;font-size:${s*.5}px;color:#034620">₹</div>`,`opacity:${p};transform:translateY(${(1-p)*-60+Math.sin(GT*3+x)*8}px) rotate(${Math.sin(GT*2+y)*12}deg)`)};
 const HYP=(y)=>T(80,y,`<span class="lab" style="font-size:22px;background:#f6e2b4;border:2px solid #e2b04a;border-radius:999px;padding:6px 16px">HYPOTHESIS · NOT A REAL FEATURE (YET)</span>`);
 
-// 1 hook
-SC.push({kick:'WHAT IF…',ring:[520,700,1100],d:5,f:u=>
-  `<div class="hl" style="${ap(u,.2)}">You use AI for free.</div>`+
-  `<div class="hl" style="top:372px;${ap(u,1.2)}">What if it <span class="mark">paid you?</span></div>`+
-  sv(rohan(150,620,1.45,AL({mood:u>2.4?'cheer':'neutral',prop:u>2.4?'none':'laptop',jump:u>2.6})),0,0)+
-  [[700,700,110,2.6],[820,880,80,2.8],[640,1000,70,3],[860,1120,100,3.2],[720,1300,80,3.4]].map(c=>coin(c[0],c[1],c[2],u,c[3])).join('')
+// 1 surprise hook
+SC.push({kick:'NO, REALLY…',ring:[520,700,1100],d:5,f:u=>
+  `<div class="hl" style="font-size:86px;${ap(u,.15)}">ChatGPT will</div>`+
+  `<div class="hl" style="top:385px;font-size:86px;${ap(u,.5)}">soon <span class="mark">pay me.</span></div>`+
+  T(80,520,`<div style="font-family:MS,MSX;font-weight:800;font-size:50px;color:#3f5e4b;opacity:${P(u,2.2,.4)};transform:translateY(${(1-P(u,2.2,.4))*20}px)">Wait… what? 👀 Hear me out.</div>`)+
+  sv(rohan(150,660,1.45,AL({mood:'cheer',jump:u>.6,prop:'none'})),0,0)+
+  [[700,720,110,.8],[820,900,80,1],[640,1020,70,1.2],[860,1140,100,1.4],[720,1320,80,1.6]].map(c=>coin(c[0],c[1],c[2],u,c[3])).join('')
 });
 // 2 it's happened before
 SC.push({kick:'IT HAS HAPPENED BEFORE',ring:[-500,1100,1000],d:6,f:u=>{
