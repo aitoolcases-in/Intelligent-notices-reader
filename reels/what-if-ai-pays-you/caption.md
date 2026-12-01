@@ -1,6 +1,6 @@
 # "What if AI paid you?" — the AI creator hypothesis (Alia)
 
-86.6 s including the kite outro. Voiced and silent versions. Framed clearly as a hypothesis.
+86.3 s including the kite outro. Voiced and silent versions. Framed clearly as a hypothesis.
 
 **On-screen hook:** You use AI for free. → What if it paid you?
 
@@ -41,18 +41,18 @@ Would you become an AI creator? Comment YES or NO 👇
 
 **Cover text:** WHAT IF CHATGPT PAID YOU?
 
-## Voiceover (natural storytelling voice: Microsoft neural en-US-AvaMultilingualNeural via edge-tts, rate -2%)
-1. You use ChatGPT and Claude every day, for free. Now picture this... one day, they pay you.
-2. Sounds crazy? YouTube paid creators two years after launch. Instagram... took ten.
-3. Every app follows the same story. Free. Millions join. Ads. And finally... it pays the creators.
-4. AI is at step three. ChatGPT now has ads, at a billion-dollar run rate in under two hundred days. Step four? Not yet.
-5. So what would an AI creator make? Not reels... tools people use again and again.
-6. Imagine Alia's GST checker. Ten thousand uses a day. And every use... pays her a cut.
-7. A reel is watched once. A useful tool gets used every day, by businesses that pay.
-8. OpenAI once announced paying GPT builders, in a small pilot. But regular users? Not yet.
-9. To be fair, it's a hypothesis. And skip anyone selling get-rich-with-AI courses.
-10. Early YouTubers won by starting before the money. So start building now.
-11. So tell me... would you become an AI creator? Comment yes, or no.
+## Voiceover (plain-English explainer, Microsoft neural en-US-JennyNeural via edge-tts)
+1. We use ChatGPT and Claude every day for free. But what if, one day, they paid us?
+2. It has happened before. YouTube started paying its creators after two years. Instagram took ten.
+3. Most apps grow the same way. First they are free, then everyone joins, then ads bring in money, and finally the creators get paid.
+4. AI apps are already at the ads stage. ChatGPT started showing ads this year. Paying creators is the only step left.
+5. But an AI creator wouldn't make videos. They would make helpful tools that people use again and again.
+6. Take Alia's GST checker. If ten thousand people used it every day, she could earn a little each time.
+7. A video is watched once, but a useful tool is used every day, by businesses that are happy to pay for it.
+8. OpenAI once tested paying the people who build GPTs. But regular users still don't get paid.
+9. So this is only an idea, not a promise. And stay away from courses that say AI will make you rich.
+10. The early YouTubers did best because they started first. So start building useful tools now.
+11. Would you become an AI creator? Tell me yes or no in the comments.
 
 ## Facts used (checked Dec 2026)
 - YouTube (launched 2005) began sharing ad revenue with creators in May 2007, first with a select group of partners.

@@ -1,6 +1,6 @@
 # "The one email that matters is buried" — inbox triage with Claude or ChatGPT (Aryan)
 
-88.9 s including the kite outro. Includes illustrated Claude screens for the prompt (chat) and the schedule (Scheduled → New task). Voiced and silent versions.
+86.4 s including the kite outro. Includes illustrated Claude screens for the prompt (chat) and the schedule (Scheduled → New task). Voiced and silent versions.
 
 **On-screen hook (negative first):** The one email that matters is buried under 149 that don't. → Let AI triage it.
 
@@ -41,18 +41,18 @@ Don't read every email. Read the right ones.
 
 **Cover text:** I READ 3 EMAILS, NOT 150
 
-## Voiceover (natural storytelling voice: Microsoft neural en-US-AvaMultilingualNeural via edge-tts, rate -2%)
-1. The one email that matters... is buried under a hundred and forty-nine that don't. Let AI find it for you.
-2. Meet Aryan. A hundred and fifty emails every morning. Last month, he missed a GST notice... and a payment mail.
-3. So, step one. He connects his Gmail. In Claude, or in ChatGPT.
-4. Step two. He tells Claude how to sort. Urgent. Reply today. FYI. Ignore. Draft replies for the urgent ones... and send nothing.
-5. Two minutes later, a hundred and fifty emails become four neat piles. He reads three. Not a hundred and fifty.
-6. And the urgent ones? Replies, already drafted. He reads, he edits, he hits send.
-7. Step three. He opens Scheduled, taps new task, pastes the same instructions, and sets it for weekdays, at nine.
-8. Bonus. Claude can even add Gmail labels... and it asks before changing or sending anything.
-9. Now? Aryan's inbox is done before his chai.
-10. To be fair, it does read your email. So check your privacy settings, and approve every send.
-11. Don't read every email. Read the right ones. Comment inbox for the prompt.
+## Voiceover (plain-English explainer, Microsoft neural en-US-JennyNeural via edge-tts)
+1. So many emails come in that the important ones get lost. Let AI sort them for you.
+2. Aryan gets a hundred and fifty emails every morning. Last month, he missed a GST notice and a client's payment message.
+3. First, he connects his Gmail account to Claude. You can do the same in ChatGPT.
+4. Then he asks Claude to sort his new emails into four groups: urgent, reply today, for information, and ignore. He also asks it to draft replies, without sending them.
+5. In two minutes, a hundred and fifty emails turn into four small piles. Now he only needs to read three.
+6. For the urgent emails, Claude has already written the replies. Aryan just checks them, fixes anything, and presses send.
+7. To do this every day, he creates a scheduled task, pastes the same instructions, and picks weekdays at nine.
+8. Claude can also add labels in Gmail, and it always asks before changing or sending anything.
+9. Now Aryan finishes his inbox before his morning chai.
+10. Remember, AI reads your emails, so check your privacy settings and approve every reply yourself.
+11. Don't read every email. Read the right ones. Comment inbox, and I'll send you the prompt.
 
 ## Facts used (checked Nov 2026)
 - Claude Gmail connector: search/read mail, draft replies, manage labels, send with approval (write tools default to "Needs approval"); cannot read attachments. Scheduled tasks in Cowork.
