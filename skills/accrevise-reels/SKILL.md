@@ -45,7 +45,7 @@ We borrow only the STORY STRUCTURE from the reference reel we studied. Never use
 - He appears in most beats, small beside the diagram when the maths leads.
 
 ## Pace
-- Whole reel 80-90 s, never over 90 s. Plan the voiceover first: about 170-190 spoken words in total at speed 0.95 (~2.2 words a second), with short lines of 6-16 words per beat and 0.8-1 s of silence after each line.
+- Whole reel 80-90 s, never over 90 s. Plan the voiceover first: about 160-180 spoken words in total (~2.2 words a second), with short lines of 6-16 words per beat and 0.8-1 s of silence after each line.
 - If the script runs long, cut words, not speed. Merge or drop a beat (e.g. fold beat 4 into beat 3) before speeding the voice up.
 - Each beat builds in 2-3 steps timed to the spoken line; the headline stays put while the visual builds below it.
 
@@ -59,7 +59,7 @@ We borrow only the STORY STRUCTURE from the reference reel we studied. Never use
 - Use the Accrevise design system's reel cover: white ground, logo centred at the top, a 2-3 word UPPERCASE title in the centre.
 
 ## Audio
-- Default: voiceover. Kokoro TTS (pip kokoro-onnx; model files from the thewh1teagle/kokoro-onnx GitHub releases, model-files-v1.0), voice af_heart at a normal, unhurried pace: speed 0.95 (1.1 was too fast; Kokoro's Indian voices were tried and rejected), one calm explainer line per beat, numbers written out as words. Each beat lasts at least its line + ~1 s; the beat's animations stretch to fit. No sound effects under the voice.
+- Default: voiceover in a natural storytelling voice, not a robotic explainer. Use Microsoft neural voices via edge-tts (pip edge-tts; needs host speech.platform.bing.com allowed): voice en-US-AvaMultilingualNeural, rate -2%. Write the lines like a narrator telling a story: "Meet Aryan.", "Now picture this...", "And the urgent ones? Already drafted." Use ellipses for dramatic pauses, short questions, and he/she/they narration. Trim leading and trailing silence from each clip. Say AI as one word: write "AI" (never "A I" or "A.I.", which come out as "uh-eye" or "ay. eye."). Check "reel" sounds like reel, not real. Fallback if that host is blocked: Kokoro TTS (kokoro-onnx), voice af_heart, speed 0.95; Kokoro's Indian voices were rejected. Each beat lasts at least its line + ~1 s; the beat's animations stretch to fit. No sound effects under the voice.
 - Hindi voiceover (on request): write natural conversational Hindi in Devanagari (keep everyday English words like valuation, business, AI written in Devanagari; spell AI as "ए आई"), voice hf_beta, lang "hi", speed 1.0. Hindi runs ~15% longer than English, so tighten the script rather than speeding up. On-screen text stays English. The user rejected Indian-accented English voices, not Hindi.
 - Also deliver a silent version so they can add a trending track.
 
