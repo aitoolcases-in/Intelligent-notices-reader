@@ -1,12 +1,12 @@
 # "What if AI paid you?" — the AI creator hypothesis (Alia)
 
-86.3 s including the kite outro. Voiced and silent versions. Framed clearly as a hypothesis.
+85.8 s including the kite outro. Voiced and silent versions. Framed clearly as a hypothesis.
 
-**On-screen hook:** You use AI for free. → What if it paid you?
+**On-screen hook (surprise):** ChatGPT will soon pay me. → Wait… what? 👀 Hear me out.
 
 ## Caption
-You use ChatGPT and Claude for free every day.
-What if one day… they paid YOU? 🤔
+ChatGPT will soon pay me. 💸
+Sounds crazy? Hear me out 👇
 
 This is a hypothesis, but look at the pattern:
 ▶️ YouTube launched in 2005 → started paying creators in 2007
@@ -39,11 +39,11 @@ Would you become an AI creator? Comment YES or NO 👇
 
 **Pinned comment:** If AI paid you per use, what's the first tool you'd build? 👇
 
-**Cover text:** WHAT IF CHATGPT PAID YOU?
+**Cover text:** CHATGPT WILL SOON PAY ME
 
 ## Voiceover (plain-English explainer, Microsoft neural en-US-JennyNeural via edge-tts)
-1. We use ChatGPT and Claude every day for free. But what if, one day, they paid us?
-2. It has happened before. YouTube started paying its creators after two years. Instagram took ten.
+1. ChatGPT will soon pay me. Sounds crazy, right? Stay with me, because this has happened before.
+2. YouTube started paying its creators after two years. Instagram took ten.
 3. Most apps grow the same way. First they are free, then everyone joins, then ads bring in money, and finally the creators get paid.
 4. AI apps are already at the ads stage. ChatGPT started showing ads this year. Paying creators is the only step left.
 5. But an AI creator wouldn't make videos. They would make helpful tools that people use again and again.
