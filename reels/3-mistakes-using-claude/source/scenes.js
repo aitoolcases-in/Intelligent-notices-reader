@@ -28,12 +28,12 @@ const bubble=(who,txt,u,a,bad)=>`<div style="margin:14px 0;opacity:${P(u,a,.25)}
 const NUM=(n,u)=>T(80,280,`<div style="display:flex;align-items:center;gap:22px"><div style="width:110px;height:110px;border-radius:50%;background:#a8452a;color:#f7f5ef;display:flex;align-items:center;justify-content:center;font-family:MS,MSX;font-weight:800;font-size:66px">${n}</div></div>`,ap(u,0,.25));
 
 // 0 hook: on screen from frame 1
-SC.push({kick:'3 MISTAKES',ring:[520,700,1100],d:3.5,f:u=>
-  `<div class="hl" style="font-size:88px">You’re using</div>`+
-  `<div class="hl" style="top:388px;font-size:88px">Claude <span class="mark loss">wrong.</span></div>`+
-  T(80,520,`<div style="font-family:MS,MSX;font-weight:800;font-size:50px;color:#034620;opacity:${P(u,1.4,.3)}">3 mistakes + <span class="mark">the fix</span> 👇</div>`)+
-  sv(rohan(150,640,1.45,AR({mood:'worried',scratch:true,sweat:true})),0,0)+
-  T(660,860,`<div style="font-family:MS,MSX;font-weight:800;font-size:78px;line-height:1;color:#a8452a;transform:rotate(-6deg)">⏱ hours<br>lost</div><div class="lab" style="font-size:26px;color:#a8452a;margin:14px 0 0 20px">EVERY WEEK</div>`,`opacity:${P(u,.8,.3)}`)
+SC.push({kick:'USING CLAUDE?',ring:[520,700,1100],d:3.5,f:u=>
+  `<div class="hl" style="font-size:84px"><span class="mark loss">3 mistakes</span></div>`+
+  `<div class="hl" style="top:385px;font-size:64px;line-height:1.15">you’re making while<br>using Claude</div>`+
+  T(80,560,`<div style="font-family:MS,MSX;font-weight:800;font-size:48px;color:#034620;opacity:${P(u,1.6,.3)}">+ how to <span class="mark">fix them</span> 👇</div>`)+
+  sv(rohan(150,680,1.4,AR({mood:'worried',scratch:true,sweat:true})),0,0)+
+  T(660,900,`<div style="font-family:MS,MSX;font-weight:800;font-size:78px;line-height:1;color:#a8452a;transform:rotate(-6deg)">⏱ hours<br>lost</div><div class="lab" style="font-size:26px;color:#a8452a;margin:14px 0 0 20px">EVERY WEEK</div>`,`opacity:${P(u,.8,.3)}`)
 });
 // 1 mistake 1
 SC.push({kick:'MISTAKE 1 · ONE-LINE PROMPTS',ring:[-500,1100,1000],d:3.5,f:u=>

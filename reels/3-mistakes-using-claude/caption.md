@@ -1,15 +1,15 @@
 # "You're using Claude wrong" — 3 mistakes + the fix
 
-63.7 s including the kite outro (58 s of content). Voiced (ElevenLabs) and silent versions.
+63 s including the kite outro (58 s of content). Voiced (ElevenLabs) and silent versions.
 
 **Voice:** ElevenLabs "Ameya – Energetic, Indian Social Media" (young Indian female), model eleven_v4, one continuous take with emotion tags for modulation. Scenes cut on the first word of each line (from ElevenLabs word timestamps). Source audio: `source/take1.mp3`.
 
-**On-screen hook (from frame 1):** You're using Claude wrong. → 3 mistakes + the fix 👇
+**On-screen hook (from frame 1):** 3 mistakes you're making while using Claude → + how to fix them 👇
 
 ## Caption
-You're using Claude wrong. 😬 (and it's costing you hours every week)
+3 mistakes you're making while using Claude 😬 (and they're costing you hours every week)
 
-3 mistakes + the fix 👇
+Here's the fix for each 👇
 
 ❌ Mistake 1: One-line prompts
 "write a payment reminder" → boring, generic reply
@@ -30,10 +30,10 @@ Fix these 3 and Claude works like your smartest hire.
 
 **Pinned comment:** Which mistake were you making? 1, 2 or 3? 👇
 
-**Cover text:** YOU'RE USING CLAUDE WRONG
+**Cover text:** 3 MISTAKES YOU'RE MAKING WITH CLAUDE
 
 ## Voiceover script (as generated)
-[confident] You're using Claude wrong... and it's costing you hours every week. Here are three mistakes, and how to fix them.
+[confident] Three mistakes you're making while using Claude... and they're costing you hours every week. Let's fix them. (regenerated opening, spliced onto take 1)
 [curious] Mistake number one. You type one line, like... "write a payment reminder." [sighs] And you get a boring, generic message.
 [upbeat] The fix? Give it context. Who you are, who it's for, the tone, and one example. Same question... a ten times better reply.
 [playful] Mistake number two. Every new chat, you explain your business... again... and again.
