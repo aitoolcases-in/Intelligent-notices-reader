@@ -1,11 +1,11 @@
 # Unused software reel: Papa (Ronnie) × Alia voiceover
 
 Voiced version of `Accrevise_Unused_Software_preview_silent.mp4`. English on screen, Hindi dialogue.
-- `Accrevise_Unused_Software_VO_9x16.mp4` (44.4 s)
-- `Accrevise_Unused_Software_VO_9x16_with_outro.mp4` (50.2 s, kite outro)
+- `Accrevise_Unused_Software_VO_9x16.mp4` (48.2 s)
+- `Accrevise_Unused_Software_VO_9x16_with_outro.mp4` (53.9 s, kite outro)
 
 Voices (ElevenLabs eleven_v4): Papa = "Rakesh – Grounded and Chatty"; Alia = "Devika S – Expressive & Lively Creator".
-Each scene's last frame is held a little longer (0.2–2 s) so every line plays at natural speed; the animations are unchanged.
+Scenes are gently slowed (1.1–2.5x, motion-interpolated) instead of frozen, so the characters keep moving while they talk, and every line starts the moment its speech bubble appears.
 
 | Scene (on screen) | Speaker | Line |
 |---|---|---|
